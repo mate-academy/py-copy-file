@@ -8,10 +8,10 @@ def copy_file(command: str) -> None:
         return
 
     try:
-        with open(source, "r") as file_in:
+        with open(source, "rb") as file_in:
             content = file_in.read()
     except FileNotFoundError:
         return
 
-    with open(destination, "w") as file_out:
+    with open(destination, "wb") as file_out:
         file_out.write(content)
