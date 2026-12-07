@@ -1,6 +1,6 @@
 def copy_file(command : str) -> None:
     command_args = command.split()
-    if len(command_args) < 3:
+    if len(command_args) != 3:
         print("Invalid command. Usage: cp <source_file> <destination_file>")
         return
     command = command_args[0]
