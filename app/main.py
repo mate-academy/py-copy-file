@@ -1,5 +1,5 @@
-def copy_file(command_line : str) -> None:
-    command_args = command_line.split()
+def copy_file(command : str) -> None:
+    command_args = command.split()
     if len(command_args) < 3:
         print("Invalid command. Usage: cp <source_file> <destination_file>")
         return
