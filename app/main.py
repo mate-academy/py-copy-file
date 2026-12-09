@@ -1,11 +1,22 @@
 def copy_file(command: str) -> None:
-    _, source_file, destination_file = command.split()
+    parts = command.split()
+
+    if len(parts) != 3:
+        return
+
+    operation, source_file, destination_file = parts
+
+    if operation != "cp":
+        return
 
     if source_file == destination_file:
         return
 
-    with open(source_file, "r") as file_in:
-        content = file_in.read()
+    try:
+        with open(source_file, "r") as file_in:
+            content = file_in.read()
 
-    with open(destination_file, "w") as file_out:
-        file_out.write(content)
+        with open(destination_file, "w") as file_out:
+            file_out.write(content)
+    except FileNotFoundError:
+        return
