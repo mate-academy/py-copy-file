@@ -18,5 +18,6 @@ def copy_file(command: str) -> None:
 
         with open(destination_file, "w") as file_out:
             file_out.write(content)
+
     except FileNotFoundError:
         return
