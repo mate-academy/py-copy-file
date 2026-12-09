@@ -1,13 +1,11 @@
 def copy_file(command: str) -> None:
     parts = command.split()
 
-    if len(parts) != 3:
+    if len(parts) != 3 or parts[0] != "cp":
         return
 
-    operation, source_file, destination_file = parts
-
-    if operation != "cp":
-        return
+    source_file = parts[1]
+    destination_file = parts[2]
 
     if source_file == destination_file:
         return
