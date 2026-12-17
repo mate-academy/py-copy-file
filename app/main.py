@@ -1,6 +1,3 @@
-import os
-
-
 def copy_file(command: str) -> None:
     parts = command.split()
 
@@ -11,9 +8,6 @@ def copy_file(command: str) -> None:
     destination = parts[2]
 
     if source == destination:
-        return
-
-    if not os.path.isfile(source):
         return
 
     with open(source, "r") as file_in, open(destination, "w") as file_out:
