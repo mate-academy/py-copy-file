@@ -10,5 +10,12 @@ def copy_file(command: str) -> None:
     if source == destination:
         return
 
-    with open(source, "r") as file_in, open(destination, "w") as file_out:
-        file_out.write(file_in.read())
+    try:
+        with open(source, "r") as file_in:
+            content = file_in.read()
+
+    except FileNotFoundError:
+        return
+
+    with open(destination, "w") as file_out:
+        file_out.write(content)
