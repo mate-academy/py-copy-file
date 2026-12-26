@@ -1,12 +1,12 @@
 import os
-import sys
+import shlex
 
 
-def main() -> None:
-    if len(sys.argv) != 3:
-        print("Usage: cp <source> <destination>")
+def copy_file(command: str) -> None:
+    parts = shlex.split(command)
+    if len(parts) != 3 or parts[0] != "cp":
         return
-    source_path, destination_path = sys.argv[1], sys.argv[2]
+    source_path, destination_path = parts[1], parts[2]
     if os.path.isdir(destination_path):
         destination_path = os.path.join(
             destination_path, os.path.basename(source_path)
@@ -15,7 +15,3 @@ def main() -> None:
         content = source.read()
     with open(destination_path, "wb") as destination:
         destination.write(content)
-
-
-if __name__ == "__main__":
-    main()
