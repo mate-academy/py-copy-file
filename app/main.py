@@ -7,6 +7,8 @@ def copy_file(command: str) -> None:
     if len(parts) != 3 or parts[0] != "cp":
         return
     source_path, destination_path = parts[1], parts[2]
+    if not os.path.isfile(source_path):
+        return
     if os.path.basename(source_path) == os.path.basename(
         destination_path
     ):
