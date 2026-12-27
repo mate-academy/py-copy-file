@@ -9,8 +9,11 @@ def copy_file(command: str) -> None:
     if source_file_name == destination_file_name:
         return
 
-    with (
-        open(source_file_name, "rb") as source_file,
-        open(destination_file_name, "wb") as destination_file,
-    ):
-        destination_file.write(source_file.read())
+    try:
+        with (
+            open(source_file_name, "rb") as source_file,
+            open(destination_file_name, "wb") as destination_file,
+        ):
+            destination_file.write(source_file.read())
+    except FileNotFoundError:
+        return
