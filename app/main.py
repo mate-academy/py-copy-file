@@ -9,9 +9,10 @@ def copy_file(command: str) -> None:
         return
 
     try:
-        with open(source_file, "r", encoding="utf-8") as file_in, open(
-            target_file, "w", encoding="utf-8"
-        ) as file_out:
+        with (
+            open(source_file, "rb") as file_in,
+            open(target_file, "wb") as file_out,
+        ):
             file_out.write(file_in.read())
     except FileNotFoundError:
         return
